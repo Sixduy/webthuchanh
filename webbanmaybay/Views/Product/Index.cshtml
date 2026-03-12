@@ -1,0 +1,173 @@
+﻿@model IEnumerable<webbanmaybay.Models.Product>
+
+@{
+    ViewData["Title"] = "Showroom Siêu Phi Cơ";
+}
+
+<style>
+    /* Hiệu ứng hover cho thẻ sản phẩm */
+    .product-card {
+        transition: all 0.3s ease-in-out;
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #fff;
+    }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+    /* Khung chứa ảnh máy bay */
+    .product-img-container {
+        height: 240px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .product-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    /* Nhãn giá tiền */
+    .price-tag {
+        color: #e63946;
+        font-size: 1.5rem;
+        font-weight: 800;
+    }
+    /* Banner chính */
+    .hero-section {
+        background: linear-gradient(rgba(0,43,94,0.8), rgba(0,43,94,0.9)), url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?q=80&w=1200');
+        background-size: cover;
+        background-position: center;
+        border-radius: 25px;
+        padding: 100px 0;
+        margin-bottom: 50px;
+        color: white;
+    }
+</style>
+
+<div class="hero-section text-center shadow-lg">
+    <div class="container">
+        <h1 class="display-3 fw-bold text-warning mb-3">SKYLUXURY AVIATION</h1>
+        <p class="lead fs-3 mb-4 fst-italic">Định nghĩa lại đẳng cấp di chuyển của giới thượng lưu</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="#showroom" class="btn btn-warning btn-lg px-5 fw-bold rounded-pill shadow">Khám Phá Ngay</a>
+            <a asp-action="Add" class="btn btn-outline-light btn-lg px-5 rounded-pill fw-bold">Đăng Bán Máy Bay</a>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="showroom">
+    <div class="row mb-5 align-items-end border-bottom pb-3">
+        <div class="col-md-6">
+            <h2 class="fw-bold border-start border-warning border-5 ps-3 text-dark mb-0">Bộ Sưu Tập Phi Cơ</h2>
+            <p class="text-muted mt-2 mb-0">Lọc theo những dòng máy bay mới nhất năm 2026</p>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+            <span class="badge bg-primary fs-6 py-2 px-3 shadow-sm">Tổng cộng: @Model.Count() siêu phẩm</span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="card product-card h-100 shadow-sm border border-light">
+
+                        <div class="product-img-container">
+                            <span class="badge bg-danger position-absolute top-0 start-0 m-3 shadow-sm px-3 py-2 fs-6">VIP Only</span>
+                            <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://via.placeholder.com/400x250?text=Chua+Co+Anh" : item.ImageUrl)"
+                                 class="product-img"
+                                 alt="@item.Name">
+                        </div>
+
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h4 class="card-title fw-bold text-dark mb-0 text-truncate" title="@item.Name">@item.Name</h4>
+
+                                <div class="dropdown">
+                                    <button class="btn btn-link text-muted p-0 border-0 bg-transparent" data-bs-toggle="dropdown">
+                                        <i class="bi bi-three-dots-vertical fs-5"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                                        <li><a class="dropdown-item py-2 fw-bold" asp-action="Update" asp-route-id="@item.Id"><i class="bi bi-pencil-square text-warning me-2"></i> Chỉnh sửa</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item py-2 fw-bold text-danger" asp-action="Delete" asp-route-id="@item.Id"><i class="bi bi-trash3-fill me-2"></i> Xóa máy bay</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <p class="text-muted small fw-bold mb-3"><i class="bi bi-tag-fill text-warning me-1"></i> Mã hãng: @item.CategoryId</p>
+
+                            <p class="card-text text-secondary mb-4" style="height: 48px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">
+                                @item.Description
+                            </p>
+
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <div class="price-tag">
+                                    <small class="fs-6 text-muted fw-normal">Giá niêm yết:</small><br />
+                                    $@item.Price.ToString("N0")
+                                </div>
+
+                                <button onclick="buyAirplane('@item.Name', @item.Price)" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm">
+                                    <i class="bi bi-cart-check-fill me-2"></i>Mua Ngay
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5">
+                <div class="bg-white p-5 rounded-5 border border-dashed shadow-sm">
+                    <i class="bi bi-airplane-engines text-muted display-1"></i>
+                    <h3 class="mt-4 fw-bold">Kho hàng hiện tại đang trống</h3>
+                    <p class="text-muted">Vui lòng quay lại sau hoặc nhấn nút Đăng bán để thêm siêu phẩm mới.</p>
+                    <a asp-action="Add" class="btn btn-primary mt-3 px-5 py-2 fw-bold rounded-pill shadow">Đăng bán ngay</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Hàm xử lý khi bấm nút Mua Ngay
+        function buyAirplane(planeName, planePrice) {
+            // Định dạng lại giá tiền có dấu phẩy cho đẹp (VD: 1,000,000)
+            let formattedPrice = new Intl.NumberFormat('en-US').format(planePrice);
+
+            Swal.fire({
+                title: 'Xác nhận thanh toán?',
+                html: `Bạn đang tiến hành đặt mua siêu phẩm <br/><strong class="text-primary fs-4">${planeName}</strong> <br/><br/> với mức giá <strong class="text-danger fs-5">$${formattedPrice}</strong>`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#198754', // Màu xanh lá của nút Mua
+                cancelButtonColor: '#dc3545',  // Màu đỏ của nút Hủy
+                confirmButtonText: '<i class="bi bi-check-circle me-1"></i> Xác nhận Mua',
+                cancelButtonText: '<i class="bi bi-x-circle me-1"></i> Suy nghĩ thêm',
+                backdrop: `rgba(0,43,94,0.4)` // Làm tối nền mờ mờ sang trọng
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Nếu bấm xác nhận, hiện thông báo thành công
+                    Swal.fire({
+                        title: 'Đặt hàng thành công!',
+                        html: 'Cảm ơn quý khách đã tin tưởng <strong>SkyLuxury</strong>.<br/>Chuyên viên VIP của chúng tôi sẽ liên hệ trong ít phút để hoàn tất thủ tục.',
+                        icon: 'success',
+                        confirmButtonColor: '#002b5e'
+                    });
+                }
+            });
+        }
+    </script>
+}

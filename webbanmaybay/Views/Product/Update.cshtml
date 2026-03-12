@@ -1,0 +1,60 @@
+﻿@model webbanmaybay.Models.Product
+
+@{
+    ViewData["Title"] = "Cập Nhật Máy Bay";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-8">
+        <div class="card shadow border-0 rounded-4 overflow-hidden border-top border-warning border-5">
+            <div class="card-body p-5">
+                <h3 class="fw-bold text-dark mb-4"><i class="bi bi-pencil-square text-warning me-2"></i>Cập Nhật: @Model.Name</h3>
+
+                <form asp-action="Update" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label asp-for="Name" class="form-label fw-bold text-secondary">Tên Máy Bay</label>
+                            <input asp-for="Name" class="form-control form-control-lg bg-light" />
+                            <span asp-validation-for="Name" class="text-danger small fw-bold"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Price" class="form-label fw-bold text-secondary">Giá (USD)</label>
+                            <input asp-for="Price" type="number" class="form-control form-control-lg bg-light" />
+                            <span asp-validation-for="Price" class="text-danger small fw-bold"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="CategoryId" class="form-label fw-bold text-secondary">Phân Loại Hãng</label>
+                            <select asp-for="CategoryId" class="form-select form-select-lg bg-light" asp-items="ViewBag.Categories"></select>
+                            <span asp-validation-for="CategoryId" class="text-danger small fw-bold"></span>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label asp-for="ImageUrl" class="form-label fw-bold text-secondary">Đường link ảnh (URL)</label>
+                            <input asp-for="ImageUrl" class="form-control bg-light" />
+                        </div>
+
+                        <div class="col-md-12">
+                            <label asp-for="Description" class="form-label fw-bold text-secondary">Mô Tả Kỹ Thuật</label>
+                            <textarea asp-for="Description" class="form-control bg-light" rows="4"></textarea>
+                        </div>
+                    </div>
+                    <hr class="my-4 text-muted">
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="Index" class="btn btn-light px-4 fw-bold text-secondary border">Hủy</a>
+                        <button type="submit" class="btn btn-warning px-5 fw-bold text-dark shadow-sm">Lưu Thay Đổi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,64 @@
+﻿@model webbanmaybay.Models.Product
+
+@{
+    ViewData["Title"] = "Đăng Bán Máy Bay";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-8">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+            <div class="card-header bg-success text-white py-3">
+                <h4 class="mb-0 fw-bold"><i class="bi bi-plus-circle me-2"></i>Đăng Bán Sản Phẩm Mới</h4>
+            </div>
+            <div class="card-body p-5">
+                <form asp-action="Add" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label asp-for="Name" class="form-label fw-bold text-secondary">Tên Máy Bay</label>
+                            <input asp-for="Name" class="form-control form-control-lg bg-light" placeholder="Nhập tên..." />
+                            <span asp-validation-for="Name" class="text-danger small fw-bold"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Price" class="form-label fw-bold text-secondary">Giá (USD)</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-white border-end-0 text-success fw-bold">$</span>
+                                <input asp-for="Price" type="number" class="form-control bg-light border-start-0" placeholder="1000000" />
+                            </div>
+                            <span asp-validation-for="Price" class="text-danger small fw-bold"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="CategoryId" class="form-label fw-bold text-secondary">Phân Loại Hãng</label>
+                            <select asp-for="CategoryId" class="form-select form-select-lg bg-light" asp-items="ViewBag.Categories">
+                                <option value="">-- Chọn hãng sản xuất --</option>
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger small fw-bold"></span>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label asp-for="ImageUrl" class="form-label fw-bold text-secondary">Đường link ảnh (URL)</label>
+                            <input asp-for="ImageUrl" class="form-control bg-light" placeholder="https://..." />
+                        </div>
+
+                        <div class="col-md-12">
+                            <label asp-for="Description" class="form-label fw-bold text-secondary">Mô Tả Kỹ Thuật</label>
+                            <textarea asp-for="Description" class="form-control bg-light" rows="4" placeholder="Nhập chi tiết..."></textarea>
+                        </div>
+                    </div>
+                    <hr class="my-4 text-muted">
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="Index" class="btn btn-light px-4 fw-bold text-secondary border">Hủy</a>
+                        <button type="submit" class="btn btn-success px-5 fw-bold shadow-sm">Lưu Sản Phẩm</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
